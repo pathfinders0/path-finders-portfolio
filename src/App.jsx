@@ -202,38 +202,13 @@ const Hero = () => {
               Created by Virendra Singh
             </p>
 
-            <div className="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 mb-12">
+            <div className="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 mb-8">
               <Button href="#projects" variant="primary" className="w-full sm:w-auto">
                 Explore My Work <ArrowRight size={18} />
               </Button>
               <Button href="#contact" variant="secondary" className="w-full sm:w-auto">
                 Let's Connect
               </Button>
-            </div>
-
-            {/* Social Links */}
-            <div className="flex flex-wrap items-center justify-center lg:justify-start gap-4 pt-6 border-t border-slate-800/80">
-              <span className="text-slate-400 text-sm font-medium mr-2">Connect:</span>
-              {[
-                { icon: <Instagram size={20} className="text-pink-400" />, href: INSTAGRAM_BRAND_URL, label: 'PATH FINDER', handle: '@path_finders0.10' },
-                { icon: <Instagram size={20} className="text-pink-500" />, href: INSTAGRAM_PERSONAL_URL, label: 'Virendra Singh', handle: '@virendrasingh_rajpurohit_' },
-                { icon: <MessageCircle size={20} />, href: WHATSAPP_URL, label: 'WhatsApp', handle: '+91 63673 36285' },
-              ].map((social, index) => (
-                <a
-                  key={index}
-                  href={social.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label={social.label}
-                  className="flex items-center gap-2.5 px-4 py-2.5 rounded-xl bg-slate-900 border border-slate-800 text-slate-300 hover:text-cyan-400 hover:border-cyan-500/50 transition-all hover:scale-105"
-                >
-                  {social.icon}
-                  <div className="text-left">
-                    <p className="text-xs text-slate-400 leading-none">{social.label}</p>
-                    <p className="text-xs font-bold text-white mt-0.5">{social.handle}</p>
-                  </div>
-                </a>
-              ))}
             </div>
           </motion.div>
 
