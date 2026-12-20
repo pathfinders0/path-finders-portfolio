@@ -501,6 +501,24 @@ const Experience = () => {
 const projectsData = [
   {
     id: 1,
+    title: "ELVY HARDWARE",
+    description: "Designed and developed a professional website for ELVY HARDWARE, a premium architectural hardware brand based in Bengaluru. The website showcases product categories, an interactive product catalogue, premium finishes, brand information, and customer inquiry options.",
+    image: "https://images.unsplash.eno/photo-1513694203232-719a280e022f?auto=format&fit=crop&w=800&q=80",
+    tags: ["Business Website", "Web Development", "Responsive UI"],
+    liveUrl: "https://elvyhardware.vercel.app/",
+    target: "_blank",
+    rel: "noopener noreferrer",
+    buttonText: "View Live Website",
+    highlights: [
+      "Professional business website design",
+      "Product categories and interactive catalogue",
+      "Responsive website layout",
+      "Product finishes and collection showcase",
+      "Customer inquiry and contact options"
+    ]
+  },
+  {
+    id: 2,
     title: "Project Placeholder Alpha",
     description: "A modern web application built with React and Tailwind CSS demonstrating clean UI architecture and responsive design.",
     image: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=800&q=80",
@@ -509,7 +527,7 @@ const projectsData = [
     githubUrl: "#"
   },
   {
-    id: 2,
+    id: 3,
     title: "Project Placeholder Beta",
     description: "A secure digital dashboard interface focused on data visualization, user experience, and modern component design.",
     image: "https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=800&q=80",
@@ -518,7 +536,7 @@ const projectsData = [
     githubUrl: "#"
   },
   {
-    id: 3,
+    id: 4,
     title: "Project Placeholder Gamma",
     description: "An innovative digital tool exploring automation, efficiency, and streamlined user workflows.",
     image: "https://images.unsplash.com/photo-1507238691740-187a5b1d37b8?auto=format&fit=crop&w=800&q=80",
@@ -535,7 +553,7 @@ const Projects = () => {
         <SectionHeader
           subtitle="Portfolio"
           title="Featured Projects"
-          description="Explore completed works, applications, and digital solutions. Easily editable placeholder structure."
+          description="Explore completed works, client projects, and digital solutions."
         />
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
@@ -546,41 +564,113 @@ const Projects = () => {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.4 }}
-              className="bg-slate-900 border border-slate-800 rounded-3xl overflow-hidden hover:border-cyan-500/50 transition-all duration-300 shadow-xl group flex flex-col"
+              className={`bg-slate-900 border rounded-3xl overflow-hidden transition-all duration-300 shadow-xl group flex flex-col ${
+                project.id === 1
+                  ? 'md:col-span-2 lg:col-span-3 border-cyan-500/50 bg-gradient-to-br from-slate-900 via-slate-900 to-slate-950 shadow-cyan-500/10'
+                  : 'border-slate-800 hover:border-cyan-500/50'
+              }`}
             >
-              <div className="relative aspect-video overflow-hidden bg-slate-950">
-                <img
-                  src={project.image}
-                  alt={project.title}
-                  className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-slate-950 via-transparent to-transparent opacity-80" />
-              </div>
+              <div className="grid grid-cols-1 lg:grid-cols-12 h-full">
+                {project.id === 1 ? (
+                  <>
+                    <div className="lg:col-span-5 relative aspect-video lg:aspect-auto overflow-hidden bg-slate-950">
+                      <img
+                        src="https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?auto=format&fit=crop&w=1200&q=80"
+                        alt={project.title}
+                        className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 min-h-[280px]"
+                      />
+                      <div className="absolute inset-0 bg-gradient-to-t from-slate-950 via-transparent to-transparent opacity-60 lg:hidden" />
+                      <div className="absolute top-4 left-4 bg-cyan-500/25 border border-cyan-500/40 backdrop-blur-md px-3 py-1 rounded-full text-cyan-300 text-xs font-semibold uppercase tracking-wider">
+                        Featured Client Project
+                      </div>
+                    </div>
 
-              <div className="p-6 sm:p-8 flex flex-col flex-grow">
-                <h3 className="text-xl font-bold text-white mb-3 group-hover:text-cyan-400 transition-colors">
-                  {project.title}
-                </h3>
-                <p className="text-slate-400 text-sm leading-relaxed mb-6 flex-grow">
-                  {project.description}
-                </p>
+                    <div className="lg:col-span-7 p-6 sm:p-10 flex flex-col justify-between">
+                      <div>
+                        <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
+                          <span className="text-cyan-400 text-xs font-semibold uppercase tracking-wider">Business Website / Web Development</span>
+                          <span className="text-slate-400 text-xs font-mono">Bengaluru, India</span>
+                        </div>
+                        <h3 className="text-2xl sm:text-3xl font-black text-white mb-4 group-hover:text-cyan-400 transition-colors">
+                          {project.title}
+                        </h3>
+                        <p className="text-slate-300 text-base leading-relaxed mb-6">
+                          {project.description}
+                        </p>
 
-                <div className="flex flex-wrap gap-2 mb-6">
-                  {project.tags.map((tag) => (
-                    <span key={tag} className="px-3 py-1 bg-slate-950 border border-slate-800 text-slate-300 text-xs font-medium rounded-lg">
-                      {tag}
-                    </span>
-                  ))}
-                </div>
+                        {project.highlights && (
+                          <div className="mb-8 grid grid-cols-1 sm:grid-cols-2 gap-3 bg-slate-950/60 border border-slate-800/80 rounded-2xl p-5">
+                            {project.highlights.map((highlight, hIndex) => (
+                              <div key={hIndex} className="flex items-start gap-2.5">
+                                <CheckCircle2 size={16} className="text-cyan-400 shrink-0 mt-0.5" />
+                                <span className="text-slate-300 text-xs sm:text-sm">{highlight}</span>
+                              </div>
+                            ))}
+                          </div>
+                        )}
+                      </div>
 
-                <div className="flex items-center gap-4 pt-4 border-t border-slate-800">
-                  <Button href={project.liveUrl} variant="primary" className="flex-1 py-2.5 text-xs sm:text-sm">
-                    Live Demo <ExternalLink size={14} />
-                  </Button>
-                  <Button href={project.githubUrl} variant="secondary" className="flex-1 py-2.5 text-xs sm:text-sm">
-                    GitHub <Github size={14} />
-                  </Button>
-                </div>
+                      <div>
+                        <div className="flex flex-wrap gap-2 mb-6">
+                          {project.tags.map((tag) => (
+                            <span key={tag} className="px-3 py-1 bg-slate-950 border border-slate-800 text-cyan-300 text-xs font-medium rounded-lg">
+                              {tag}
+                            </span>
+                          ))}
+                        </div>
+
+                        <div className="flex items-center gap-4 pt-4 border-t border-slate-800">
+                          <Button
+                            href={project.liveUrl}
+                            target={project.target}
+                            rel={project.rel}
+                            variant="primary"
+                            className="py-3 px-8 text-sm font-bold shadow-cyan-500/20"
+                          >
+                            {project.buttonText} <ExternalLink size={16} />
+                          </Button>
+                        </div>
+                      </div>
+                    </div>
+                  </>
+                ) : (
+                  <>
+                    <div className="relative aspect-video overflow-hidden bg-slate-950">
+                      <img
+                        src={project.image}
+                        alt={project.title}
+                        className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                      />
+                      <div className="absolute inset-0 bg-gradient-to-t from-slate-950 via-transparent to-transparent opacity-80" />
+                    </div>
+
+                    <div className="p-6 sm:p-8 flex flex-col flex-grow">
+                      <h3 className="text-xl font-bold text-white mb-3 group-hover:text-cyan-400 transition-colors">
+                        {project.title}
+                      </h3>
+                      <p className="text-slate-400 text-sm leading-relaxed mb-6 flex-grow">
+                        {project.description}
+                      </p>
+
+                      <div className="flex flex-wrap gap-2 mb-6">
+                        {project.tags.map((tag) => (
+                          <span key={tag} className="px-3 py-1 bg-slate-950 border border-slate-800 text-slate-300 text-xs font-medium rounded-lg">
+                            {tag}
+                          </span>
+                        ))}
+                      </div>
+
+                      <div className="flex items-center gap-4 pt-4 border-t border-slate-800">
+                        <Button href={project.liveUrl} variant="primary" className="flex-1 py-2.5 text-xs sm:text-sm">
+                          Live Demo <ExternalLink size={14} />
+                        </Button>
+                        <Button href={project.githubUrl} variant="secondary" className="flex-1 py-2.5 text-xs sm:text-sm">
+                          GitHub <Github size={14} />
+                        </Button>
+                      </div>
+                    </div>
+                  </>
+                )}
               </div>
             </motion.div>
           ))}
